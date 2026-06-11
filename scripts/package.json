@@ -1,0 +1,9 @@
+{
+  "name": "nima-wechat-draft-publisher-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "baoyu-chrome-cdp": "file:./vendor/baoyu-chrome-cdp",
+    "baoyu-md": "file:./vendor/baoyu-md"
+  }
+}

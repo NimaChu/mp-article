@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+node_modules/
+scripts/node_modules/
+
+.baoyu-skills/
+EXTEND.md
+
+*.log
+tmp/
+

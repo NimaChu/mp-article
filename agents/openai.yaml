@@ -1,0 +1,5 @@
+interface:
+  display_name: "Nima WeChat Draft Publisher"
+  short_description: "Draft NimaTech WeChat articles with images"
+  brand_color: "#0EA5A4"
+  default_prompt: "Use $nima-wechat-draft-publisher to write a NimaTech-style WeChat article, generate a cover and inline images, then prepare it for the WeChat draft box."
