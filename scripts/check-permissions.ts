@@ -221,7 +221,7 @@ async function checkRunningChromeConflict(): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  console.log('=== nima-wechat-draft-publisher: Permission & Environment Check ===\n');
+  console.log('=== mp-article: Permission & Environment Check ===\n');
 
   await checkChrome();
   await checkProfileIsolation();

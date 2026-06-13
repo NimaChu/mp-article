@@ -1,6 +1,6 @@
 ---
 name: first-time-setup
-description: First-time setup flow for nima-wechat-draft-publisher preferences
+description: First-time setup flow for mp-article preferences
 ---
 
 # First-Time Setup
@@ -140,8 +140,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| Project | `.baoyu-skills/nima-wechat-draft-publisher/EXTEND.md` | Current project |
-| User | `~/.baoyu-skills/nima-wechat-draft-publisher/EXTEND.md` | All projects |
+| Project | `.baoyu-skills/mp-article/EXTEND.md` | Current project |
+| User | `~/.baoyu-skills/mp-article/EXTEND.md` | All projects |
 
 ## After Setup
 

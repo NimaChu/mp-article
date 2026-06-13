@@ -1,5 +1,5 @@
 interface:
-  display_name: "Nima WeChat Draft Publisher"
-  short_description: "Draft NimaTech WeChat articles with images"
+  display_name: "MP Article"
+  short_description: "Review, illustrate, format, and publish MP articles"
   brand_color: "#0EA5A4"
-  default_prompt: "Use $nima-wechat-draft-publisher to write a NimaTech-style WeChat article, generate a cover and inline images, then prepare it for the WeChat draft box."
+  default_prompt: "Use $mp-article to review my supplied article without rewriting it, generate a title-relevant horizontal cover and suitable inline images, format it for WeChat, then publish it directly to the configured draft box."

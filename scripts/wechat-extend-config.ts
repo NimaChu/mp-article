@@ -131,6 +131,12 @@ function parseWechatExtend(content: string): WechatExtendConfig {
 
 export function loadWechatExtendConfig(): WechatExtendConfig {
   const paths = [
+    path.join(process.cwd(), ".baoyu-skills", "mp-article", "EXTEND.md"),
+    path.join(
+      process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"),
+      "baoyu-skills", "mp-article", "EXTEND.md"
+    ),
+    path.join(os.homedir(), ".baoyu-skills", "mp-article", "EXTEND.md"),
     path.join(process.cwd(), ".baoyu-skills", "nima-wechat-draft-publisher", "EXTEND.md"),
     path.join(
       process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config"),

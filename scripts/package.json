@@ -1,5 +1,5 @@
 {
-  "name": "nima-wechat-draft-publisher-scripts",
+  "name": "mp-article-scripts",
   "private": true,
   "type": "module",
   "dependencies": {

@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "nima-wechat-draft-publisher-scripts",
+      "name": "mp-article-scripts",
       "dependencies": {
         "baoyu-chrome-cdp": "file:./vendor/baoyu-chrome-cdp",
         "baoyu-md": "file:./vendor/baoyu-md",

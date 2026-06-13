@@ -1,44 +1,74 @@
-# Nima WeChat Draft Publisher
+# mp-article
 
-A Codex skill for preparing NimaTech-style Markdown articles, generating cover
-and inline images, and saving complete articles to the WeChat Official Account
-draft box.
+A Codex-customized WeChat Official Account article workflow that combines
+**review, illustration, layout, and publishing** in one skill.
 
-## Features
+Give Codex an existing Markdown article. `mp-article` preserves the author's
+voice, prepares matching visuals, formats the complete article for WeChat, and
+publishes it directly to the configured draft box.
 
-- Writes or adapts Markdown articles for WeChat
-- Generates a horizontal cover and inline illustrations
-- Renders Markdown with WeChat-friendly themes
-- Uploads inline images and cover images through the WeChat API
-- Supports browser-based publishing as a fallback
-- Supports multiple WeChat Official Account profiles
+## Four-In-One Workflow
+
+### 1. Article Review
+
+- Treats supplied articles as finished copy instead of rewriting them
+- Checks structure, image opportunities, and publishing metadata
+- Verifies current claims conservatively
+- Changes a factual claim only after direct contradictory evidence is found and
+  the user approves the correction
+
+### 2. Illustration
+
+- Uses Codex built-in image generation by default
+- Creates a horizontal cover that expresses the article title
+- Adds ordinary illustrations that match nearby paragraphs and the article tone
+- Creates infographics that replace suitable tables, processes, timelines, or
+  information-heavy text blocks
+
+### 3. WeChat Layout
+
+- Adds title, author, summary, and cover metadata
+- Places images at contextually relevant positions
+- Avoids duplicated text when an infographic already carries the information
+- Renders Markdown with WeChat-friendly themes and uploads inline images
+
+### 4. Draft Publishing
+
+- Runs a dry validation before publishing
+- Uses the WeChat Official Account API by default
+- Uploads the cover and inline images automatically
+- Saves directly to the configured draft box
+- Never mass-sends
 
 ## Install
 
 Place this repository at:
 
 ```text
-~/.codex/skills/nima-wechat-draft-publisher
+~/.codex/skills/mp-article
 ```
 
-Install the script dependencies:
+Install script dependencies:
 
 ```bash
-cd ~/.codex/skills/nima-wechat-draft-publisher/scripts
+cd ~/.codex/skills/mp-article/scripts
 bun install
 ```
 
 ## Configuration
 
-Credentials and publishing preferences must remain outside this repository.
-Follow the setup guide:
+Keep credentials outside this repository. Configure one or more Official
+Accounts in:
 
 ```text
-references/wechat/config/first-time-setup.md
+~/.baoyu-skills/mp-article/EXTEND.md
 ```
 
-The skill loads preferences from `.baoyu-skills/.../EXTEND.md` or the matching
-user-level configuration directory. Never commit WeChat AppID/AppSecret values.
+Legacy `nima-wechat-draft-publisher` and `baoyu-post-to-wechat` configuration
+paths remain supported.
+
+See `references/wechat/config/first-time-setup.md` for the full configuration
+format.
 
 ## Publish Through The API
 
@@ -65,4 +95,4 @@ bun scripts/wechat-article.ts \
   --theme default
 ```
 
-See [SKILL.md](SKILL.md) for the complete Codex workflow.
+See `SKILL.md` for the complete Codex workflow.

@@ -1,38 +1,39 @@
 ---
-name: "nima-wechat-draft-publisher"
-description: "Write NimaTech-style WeChat Official Account articles as local Markdown, generate a horizontal cover and inline illustrations with the existing Codex imagegen skill, insert images, confirm with the user, then save the full article to the WeChat draft box. Use for 写公众号文章并放入微信草稿箱, 生成文章配图并发布公众号草稿, NimaTech文章到微信草稿箱."
+name: "mp-article"
+description: "Codex-customized WeChat Official Account article workflow combining review, illustration, layout, and draft publishing. Preserve supplied articles, verify claims conservatively, generate a horizontal cover and relevant inline images with Codex built-in image generation, format for WeChat, and publish directly to the configured draft box. Use for 审核公众号文章, 为公众号文章配图排版并发布草稿箱, 将现有文章发微信公众号草稿箱."
 metadata:
-  short-description: "NimaTech article to WeChat draft with images"
+  short-description: "Review, illustrate, format, and publish MP articles"
 ---
 
-# Nima WeChat Draft Publisher
+# MP Article
 
-Use this skill to take a topic or source material all the way to a WeChat Official Account draft:
+This is a Codex-customized, four-in-one WeChat Official Account article workflow:
 
-1. Write a NimaTech-style Markdown article.
-2. Generate a horizontal cover and inline illustrations with the existing Codex `$imagegen` skill.
-3. Insert the images into Markdown.
-4. Ask the user to confirm the article, images, account, method, and theme.
-5. After confirmation only, upload the article to the WeChat draft box.
+1. **Review**: preserve supplied copy, check structure and verify time-sensitive claims conservatively.
+2. **Illustrate**: generate a horizontal cover, ordinary illustrations, or text-replacing infographics.
+3. **Format**: add publishing metadata, place images, and render a WeChat-friendly layout.
+4. **Publish**: validate and upload directly to the configured WeChat draft box.
 
-This skill is standalone for writing and WeChat publishing. It bundles its own WeChat scripts and writing references. It intentionally uses, but does not copy or modify, the original Codex image generation skill at `/Users/chunima/.codex/skills/imagegen`.
+Never mass-send.
+
+## Core Defaults
+
+- **Preserve supplied articles.** Most articles are written outside Codex and should be treated as finished copy. Do not rewrite, polish, shorten, expand, sanitize tone, or perform secondary creation unless the user explicitly asks.
+- Allowed default edits are limited to frontmatter, Markdown image links, image-backed removal of fully duplicated information, and formatting required for correct WeChat rendering.
+- **Trust the article during fact-checking.** When checking accuracy or recency, treat the original claims as presumptively correct. Lack of search results, conflicting summaries, or uncertainty is not enough to change the article.
+- Change a factual claim only after finding specific, reliable evidence that directly disproves it. Before changing or removing that claim, show the contradiction to the user and get confirmation.
+- **Publish automatically.** Once the illustrated draft passes validation, save it directly to the configured WeChat draft box. Do not ask for a final confirmation. Never mass-send.
+- Ask the user only when truly blocked, when the target account is ambiguous, or before modifying a claim supported by direct contradictory evidence.
 
 ## Required References
 
-- For writing style and article types, read `references/writing-guide.md` when drafting or revising an article.
+- For writing style and article types, read `references/writing-guide.md` only when the user asks to write or revise an article.
 - For WeChat publishing details, read `references/wechat/article-posting.md` when troubleshooting upload, metadata, images, themes, or browser/API mode.
 - For first-time WeChat setup, read `references/wechat/config/first-time-setup.md`.
-- For image generation CLI details, read `/Users/chunima/.codex/skills/imagegen/SKILL.md` and `/Users/chunima/.codex/skills/imagegen/references/cli.md` if command flags are unclear.
 
 ## Runtime Paths
 
 Resolve this skill directory as `{skillDir}`. The WeChat scripts live in `{skillDir}/scripts`.
-
-Resolve image generation as:
-
-```bash
-export IMAGE_GEN="/Users/chunima/.codex/skills/imagegen/scripts/image_gen.py"
-```
 
 Use the bundled WeChat scripts with a Bun-compatible runtime:
 
@@ -56,56 +57,58 @@ post-to-wechat/yyyy-MM-dd/
 
 Use a concise English slug derived from the topic. Do not create Feishu docs for this workflow.
 
-## Writing Workflow
+## Article Preparation Workflow
 
-1. Determine the article type: front-line news, technology insight, tutorial, philosophical reflection, or product release.
-2. Draft the article in Markdown using NimaTech style: strong hook, short paragraphs, clear sections, useful tables/callouts, memorable lines, and the standard contact ending from the writing guide.
-3. Add frontmatter:
+1. If the user supplies an article, copy it into the output directory and preserve its wording and structure.
+2. If the user explicitly asks Codex to write or revise the article, follow `references/writing-guide.md`.
+3. Add publishing frontmatter without changing the article title unless necessary for metadata:
 
 ```markdown
 ---
 title: "Article Title"
-author: "NimaTech"
+author: "Configured author"
 summary: "120 characters or less, suitable for WeChat digest."
 cover: "imgs/cover.png"
 ---
 ```
 
-4. Keep the Markdown as the source of truth. The publishing script will render it for WeChat.
+4. Keep the prepared Markdown as the source of truth. The publishing script will render it for WeChat.
+
+## Accuracy And Recency Checks
+
+- Browse when claims are current, time-sensitive, or the user asks for verification.
+- Start from the assumption that the supplied article is correct.
+- Prefer primary sources and direct official statements when available.
+- Do not alter the article merely because a claim cannot be independently found.
+- If reliable evidence directly contradicts a claim, pause before editing and ask the user whether to correct it.
+- If there is no direct contradiction, preserve the original claim and continue publishing.
 
 ## Image Generation Workflow
 
-Generate images after the Markdown draft is complete, so prompts come from the article content.
+Generate images after the Markdown is ready, so prompts come from the title, article tone, and insertion context.
+
+**Always use Codex built-in image generation by default. Do not handcraft SVG illustrations or substitute programmatic placeholder art.** Use CLI image generation only when explicitly requested or when the built-in image skill requires a documented fallback.
 
 - Cover:
   - Path: `imgs/cover.png`
   - Size: `1536x1024`
-  - Use case: usually `stylized-concept`, sometimes `ui-mockup` or `infographic-diagram`
-  - Constraints: horizontal composition, no text unless explicitly requested, no logos, no watermark, central-safe visual focus
-- Inline illustrations:
+  - Must be a horizontal image that clearly expresses the article title and central idea.
+  - Match the article's overall visual tone.
+  - Constraints: no text unless explicitly requested, no logos, no watermark, central-safe visual focus.
+- Ordinary inline illustrations:
   - Default count: 3
-  - Use 2 for short articles, 4 for long or highly structured tutorials
+  - Use 2 for short articles and 4 for long or highly structured articles.
   - Paths: `imgs/illustration-1.png`, `imgs/illustration-2.png`, etc.
   - Place each image after the most relevant major section.
-  - Prefer text-free conceptual or diagrammatic visuals; avoid generated Chinese text unless the user explicitly requests exact text.
+  - Match the meaning and emotional style of the nearby paragraphs.
+  - Ordinary illustrations supplement the text; they do not replace it.
+- Infographics:
+  - Use when a self-contained table, process, timeline, comparison, architecture, or enumerated block will be easier to understand visually.
+  - An infographic's purpose is to replace the corresponding text, not repeat it.
+  - Remove only the text whose complete meaning is accurately represented by the infographic. Preserve surrounding analysis, caveats, and transitions.
+  - Treat this as an allowed image-backed structural edit, while preserving the article's meaning.
 
-Generate with the original imagegen CLI, for example:
-
-```bash
-uv run --with openai --with pillow python "$IMAGE_GEN" generate \
-  --prompt "<structured prompt>" \
-  --use-case "stylized-concept" \
-  --composition "horizontal 3:2 cover, central-safe, polished editorial composition" \
-  --constraints "no text, no logos, no watermark" \
-  --size 1536x1024 \
-  --quality auto \
-  --out "post-to-wechat/yyyy-MM-dd/imgs/cover.png" \
-  --force
-```
-
-For several inline images, create a temporary JSONL under `tmp/imagegen/`, run `generate-batch`, then delete the JSONL. Keep final output paths under the article `imgs/` directory.
-
-If `OPENAI_API_KEY` is missing, stop before image generation and tell the user to set it locally. Never ask the user to paste the key in chat.
+Keep all final images under the article's `imgs/` directory. Inspect generated images before use and regenerate any image that does not match the content or shared visual style.
 
 ## Markdown Image Insertion
 
@@ -120,31 +123,16 @@ After generating images:
 
 - Put images after relevant sections, not all at the top.
 - Do not insert the cover image into the body unless the user asks for it.
-
-## Confirmation Gate
-
-Uploading to WeChat is an external side effect. Always ask the user to confirm before running any publishing command.
-
-Before asking, report:
-
-- Markdown file path
-- Title and summary
-- Cover and inline image paths
-- WeChat account alias/name if resolved
-- Publishing method: API preferred, browser fallback
-- Theme and color
-- Target: save to WeChat draft box, not mass-send
-
-Proceed only after the user clearly confirms.
+- For an infographic, replace the corresponding information block with the image link instead of leaving duplicate text.
 
 ## Publishing Workflow
 
 Load config from these paths in priority order:
 
-1. `.baoyu-skills/nima-wechat-draft-publisher/EXTEND.md`
-2. `$XDG_CONFIG_HOME/baoyu-skills/nima-wechat-draft-publisher/EXTEND.md`
-3. `~/.baoyu-skills/nima-wechat-draft-publisher/EXTEND.md`
-4. Existing baoyu fallback paths for compatibility
+1. `.baoyu-skills/mp-article/EXTEND.md`
+2. `$XDG_CONFIG_HOME/baoyu-skills/mp-article/EXTEND.md`
+3. `~/.baoyu-skills/mp-article/EXTEND.md`
+4. Legacy `nima-wechat-draft-publisher` and baoyu paths for compatibility
 
 Preferred API command:
 
@@ -156,7 +144,9 @@ $BUN_X "{skillDir}/scripts/wechat-api.ts" "post-to-wechat/yyyy-MM-dd/slug.md" \
 
 Use `--account <alias>`, `--color <name|hex>`, `--author <name>`, or `--summary <text>` when resolved from user input or config.
 
-Browser fallback:
+After the dry run succeeds, immediately run the API publishing command. The target is always the draft box, never mass-send.
+
+Browser fallback, only when API publishing is unavailable and browser publishing is appropriate:
 
 ```bash
 $BUN_X "{skillDir}/scripts/wechat-article.ts" \
@@ -164,7 +154,7 @@ $BUN_X "{skillDir}/scripts/wechat-article.ts" \
   --theme default
 ```
 
-For API mode, the cover becomes the WeChat draft thumbnail and inline images are uploaded and replaced in the rendered article. Browser mode is slower and may require Chrome login/session permissions.
+For API mode, the cover becomes the WeChat draft thumbnail and inline images are uploaded and replaced in the rendered article. Browser mode is slower and may require Chrome login/session permissions. Do not silently use browser fallback after the user has requested API-only publishing.
 
 ## Validation
 
@@ -177,13 +167,4 @@ $BUN_X "{skillDir}/scripts/wechat-api.ts" "post-to-wechat/yyyy-MM-dd/slug.md" \
   --dry-run
 ```
 
-For imagegen dry-run:
-
-```bash
-python "/Users/chunima/.codex/skills/imagegen/scripts/image_gen.py" generate \
-  --prompt "Test cover" \
-  --size 1536x1024 \
-  --dry-run
-```
-
-Do not skip the confirmation gate even if dry-runs pass.
+After successful publishing, report the title, account, image count, and that the article was saved as a draft and not mass-sent.
