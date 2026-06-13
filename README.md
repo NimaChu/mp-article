@@ -1,5 +1,7 @@
 # mp-article
 
+![mp-article: Review, Illustrate, Format, Publish](assets/social-preview.png)
+
 A Codex-customized WeChat Official Account article workflow that combines
 **review, illustration, layout, and publishing** in one skill.
 
