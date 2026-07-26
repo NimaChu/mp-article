@@ -7,8 +7,8 @@ node_modules/
 scripts/node_modules/
 
 .baoyu-skills/
+.baoyu-skills/mp-article/EXTEND.md
 EXTEND.md
 
 *.log
 tmp/
-
